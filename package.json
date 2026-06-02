@@ -1,0 +1,32 @@
+{
+  "name": "sahara-group-rebuild",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "next": "^16.2.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-globe.gl": "^2.38.0",
+    "react-leaflet": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.5.15",
+    "tailwindcss": "3.4.16",
+    "typescript": "5.7.2"
+  },
+  "overrides": {
+    "postcss": "8.5.15"
+  }
+}
