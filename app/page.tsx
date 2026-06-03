@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { NewsGrid } from "@/components/news-grid";
 import { SectionHeading } from "@/components/section-heading";
 import { timeline } from "@/data/site";
 import { ArrowRightIcon } from "@/components/icons";
 import { HomeHeroSlider } from "@/components/home-hero-slider";
 import { HomeOperationsAccordion } from "@/components/home-operations-accordion";
 import { AnimateIn, StaggerIn } from "@/components/animate-in";
+import { HomeNewsShowcase } from "@/components/home-news-showcase";
 
 const stories = [
   {
@@ -81,30 +81,52 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b-4 border-[#e59da1] px-5 py-20 sm:px-8 lg:px-12">
+      <section className="bg-[#faf6f2] px-5 py-20 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-[1344px]">
-          <AnimateIn as="h2" className="text-3xl font-light text-[#555]">Latest from Sahara</AnimateIn>
-          <AnimateIn delay={100} className="mt-10"><NewsGrid /></AnimateIn>
+          <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[.28em] text-[#c64237]">Newsroom</p>
+              <h2 className="mt-3 text-4xl font-light tracking-[-0.04em] text-[#4f4f4f] sm:text-6xl">Latest from Sahara</h2>
+            </div>
+            <Link href="/newsroom" className="focus-ring pressable inline-flex items-center gap-2 rounded-full border border-[#d9c9c0] bg-white px-5 py-3 text-sm text-[#555] hover:border-[#c64237] hover:text-[#c64237]">
+              View all updates <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+          </div>
+          <HomeNewsShowcase />
         </div>
       </section>
 
-      <section className="overflow-hidden px-5 py-24 sm:px-8 lg:px-12">
+      <section className="overflow-hidden bg-[#171717] px-5 py-20 text-white sm:px-8 lg:px-12">
         <div className="mx-auto max-w-[1344px]">
-          <AnimateIn as="h2" className="text-4xl font-light text-[#666]">My Sahara Story</AnimateIn>
-          <StaggerIn className="-mx-5 mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-6 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+          <div className="grid gap-6 lg:grid-cols-[.78fr_1fr] lg:items-end">
+            <div>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[.28em] text-[#ff7a45]">People & Culture</p>
+              <h2 className="mt-3 text-4xl font-light tracking-[-0.04em] text-white sm:text-6xl">My Sahara Story</h2>
+            </div>
+            <p className="max-w-2xl text-base font-light leading-7 text-white/66 lg:justify-self-end">
+              Stories from the people building Sahara across markets, disciplines, and generations.
+            </p>
+          </div>
+          <div className="-mx-5 mt-12 flex snap-x gap-4 overflow-x-auto px-5 pb-5 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
             {stories.map(({ quote, name, role, image }) => (
-              <article className="relative flex min-h-[430px] w-[19rem] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-b-[2rem] bg-[#929292] p-6 text-white sm:w-[22rem]" key={name}>
+              <article className="group relative flex min-h-[480px] w-[19rem] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[1.75rem] bg-[#2a2a2a] p-6 text-white sm:w-[23rem]" key={name}>
                 <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-[#181818]/10 to-[#181818]/82" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#181818]/0 via-[#181818]/20 to-[#181818]/88 transition duration-500 group-hover:via-[#181818]/8 motion-reduce:transition-none" />
+                <div className="absolute inset-0 bg-[#f04423]/0 transition duration-500 group-hover:bg-[#f04423]/15 motion-reduce:transition-none" />
                 <div className="relative">
-                  <p className="text-lg font-light leading-6">{quote}</p>
-                  <p className="mt-4 text-sm font-medium">{name}</p>
-                  <p className="mt-1 text-xs text-white/78">{role}</p>
+                  <p className="text-lg font-light leading-7 text-white/92">{quote}</p>
+                  <div className="mt-6 h-px w-12 bg-[#ff7a45]" />
+                  <p className="mt-4 text-sm font-semibold">{name}</p>
+                  <p className="mt-1 text-xs leading-5 text-white/68">{role}</p>
                 </div>
               </article>
             ))}
-            <Link className="focus-ring pressable flex min-h-[430px] w-[19rem] shrink-0 snap-start flex-col justify-center rounded-b-[2rem] bg-[#f3f3f3] p-7 text-[#555] sm:w-[22rem]" href="/about"><span className="text-3xl font-light">See all Stories</span><span className="mt-6 inline-flex items-center gap-2 self-start rounded-xl bg-gradient-to-r from-[#ff4400] to-[#e70d0d] px-5 py-4 text-white">Explore <ArrowRightIcon className="h-4 w-4" /></span></Link>
-          </StaggerIn>
+            <Link className="focus-ring pressable flex min-h-[480px] w-[19rem] shrink-0 snap-start flex-col justify-between rounded-[1.75rem] border border-white/10 bg-white/8 p-7 text-white hover:bg-white hover:text-[#181818] sm:w-[23rem]" href="/about">
+              <span className="text-sm uppercase tracking-[.22em] text-current/60">Explore</span>
+              <span className="text-4xl font-light leading-tight">See more Sahara stories</span>
+              <span className="inline-flex items-center gap-2 self-start rounded-full bg-gradient-to-r from-[#ff4400] to-[#e70d0d] px-5 py-3 text-sm text-white">About Sahara <ArrowRightIcon className="h-4 w-4" /></span>
+            </Link>
+          </div>
         </div>
       </section>
     </>
