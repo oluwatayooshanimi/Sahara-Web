@@ -8,9 +8,36 @@ import { HomeOperationsAccordion } from "@/components/home-operations-accordion"
 import { AnimateIn, StaggerIn } from "@/components/animate-in";
 
 const stories = [
-  ["Working at Sahara has been exciting and insightful — my growth has been met with overwhelming support. I've found a family here.", "Damilola Jibunoh", "Sahara Energy International, Geneva"],
-  ["Sahara gave me an exceptional opportunity to grow, expand my knowledge, and develop new skills. Thank you Sahara Family!", "Alina Spada", "Sahara, Geneva"],
-  ["Walking in on my first day, the sense of togetherness was immediate — everyone knew each other and the welcome was genuine.", "Ishaan Sokhi", "Sahara Energy Resources DMCC, Dubai"],
+  {
+    quote: "Working at Sahara has been exciting and insightful — my growth has been met with overwhelming support. I've found a family here.",
+    name: "Damilola Jibunoh",
+    role: "Sahara Energy International, Geneva",
+    image: "/IMAGE/sahara-people.jpg",
+  },
+  {
+    quote: "Sahara gave me an exceptional opportunity to grow, expand my knowledge, and develop new skills. Thank you Sahara Family!",
+    name: "Alina Spada",
+    role: "Sahara, Geneva",
+    image: "/IMAGE/team-office.jpg",
+  },
+  {
+    quote: "Walking in on my first day, the sense of togetherness was immediate — everyone knew each other and the welcome was genuine.",
+    name: "Ishaan Sokhi",
+    role: "Sahara Energy Resources DMCC, Dubai",
+    image: "/IMAGE/team-global.png",
+  },
+  {
+    quote: "The culture here encourages ownership. You are trusted to solve problems, learn quickly, and keep raising the standard.",
+    name: "Nkechi Opara",
+    role: "Sahara Power Group, Lagos",
+    image: "/IMAGE/leadership.jpg",
+  },
+  {
+    quote: "Every project reminds me that energy is ultimately about people — the teams we build and the communities we serve.",
+    name: "Femi Adebayo",
+    role: "Sahara Foundation",
+    image: "/IMAGE/community.jpg",
+  },
 ];
 
 export default function HomePage() {
@@ -42,8 +69,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="flex min-h-[846px] items-center bg-[#d0d0d0] px-5 py-20 text-white sm:px-8 lg:px-12">
-        <div className="mx-auto w-full max-w-[1344px]">
+      <section className="relative flex min-h-[846px] items-center overflow-hidden px-5 py-20 text-white sm:px-8 lg:px-12">
+        <img src="/IMAGE/community.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#181818]/75 via-[#181818]/35 to-[#181818]/15" />
+        <div className="absolute inset-0 bg-[#ef4b2b]/15 mix-blend-multiply" />
+        <div className="relative mx-auto w-full max-w-[1344px]">
           <AnimateIn as="p" className="text-[11px] font-semibold uppercase tracking-[.28em]">Sahara Foundation</AnimateIn>
           <AnimateIn as="h2" delay={80} className="mt-7 max-w-sm text-6xl font-light leading-[.95]">Building Sustainable Societies</AnimateIn>
           <AnimateIn delay={180} animation="fade-in" className="mt-7 max-w-sm text-2xl font-light leading-8 text-white/90">The Sahara Group Foundation channels our commitment to communities — driving sustainable impact across Africa.</AnimateIn>
@@ -58,12 +88,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-5 py-24 sm:px-8 lg:px-12">
+      <section className="overflow-hidden px-5 py-24 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-[1344px]">
           <AnimateIn as="h2" className="text-4xl font-light text-[#666]">My Sahara Story</AnimateIn>
-          <StaggerIn className="mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
-            {stories.map(([quote,name,role]) => <article className="flex min-h-[390px] flex-col justify-end rounded-b-[2rem] bg-gradient-to-b from-[#f6f6f6] to-[#929292] p-6 text-white" key={name}><p className="text-lg font-light leading-6">{quote}</p><p className="mt-4 text-sm">{name}</p><p className="mt-1 text-sm">{role}</p></article>)}
-            <Link className="focus-ring pressable flex min-h-[390px] flex-col justify-center rounded-b-[2rem] bg-[#f3f3f3] p-7 text-[#555]" href="/about"><span className="text-3xl font-light">See all Stories</span><span className="mt-6 inline-flex items-center gap-2 self-start rounded-xl bg-gradient-to-r from-[#ff4400] to-[#e70d0d] px-5 py-4 text-white">Explore <ArrowRightIcon className="h-4 w-4" /></span></Link>
+          <StaggerIn className="-mx-5 mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-6 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+            {stories.map(({ quote, name, role, image }) => (
+              <article className="relative flex min-h-[430px] w-[19rem] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-b-[2rem] bg-[#929292] p-6 text-white sm:w-[22rem]" key={name}>
+                <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-[#181818]/10 to-[#181818]/82" />
+                <div className="relative">
+                  <p className="text-lg font-light leading-6">{quote}</p>
+                  <p className="mt-4 text-sm font-medium">{name}</p>
+                  <p className="mt-1 text-xs text-white/78">{role}</p>
+                </div>
+              </article>
+            ))}
+            <Link className="focus-ring pressable flex min-h-[430px] w-[19rem] shrink-0 snap-start flex-col justify-center rounded-b-[2rem] bg-[#f3f3f3] p-7 text-[#555] sm:w-[22rem]" href="/about"><span className="text-3xl font-light">See all Stories</span><span className="mt-6 inline-flex items-center gap-2 self-start rounded-xl bg-gradient-to-r from-[#ff4400] to-[#e70d0d] px-5 py-4 text-white">Explore <ArrowRightIcon className="h-4 w-4" /></span></Link>
           </StaggerIn>
         </div>
       </section>

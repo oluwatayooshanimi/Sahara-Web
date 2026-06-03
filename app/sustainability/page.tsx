@@ -3,7 +3,7 @@ import Link from "next/link";
 import { sustainabilityPolicies } from "@/data/sustainability";
 import { FaqAccordion } from "./FaqAccordion";
 import { ArrowDownIcon } from "@/components/icons";
-import { AnimateIn, StaggerIn } from "@/components/animate-in";
+import { AnimateIn } from "@/components/animate-in";
 
 export const metadata: Metadata = {
   title: "Sustainability",
@@ -30,31 +30,31 @@ export default function SustainabilityPage() {
         </div>
       </section>
 
-      <section className="px-5 py-12 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1344px]">
-          <p className="text-[10px] font-semibold uppercase tracking-[.28em] text-[#EC4D27]">Our Approach</p>
-          <h2 className="mt-2 max-w-[1280px] text-3xl font-light leading-tight tracking-[-0.035em] text-[#777] sm:text-4xl">
-            People power our business.
-          </h2>
-        </div>
-      </section>
-
-      <section className="px-5 pb-16 sm:px-8 lg:px-12">
-        <div className="mx-auto grid max-w-[1344px] gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div className="max-w-[630px] space-y-5 text-sm leading-7 text-[#444]">
-            <p>
-              Long-term success is built on integrity — in our people, our operations, and our relationships with communities and suppliers. Every employee, vendor, and partner is held to clear standards.
-            </p>
-            <p>
-              Sustainability extends beyond our operations. Across our value chain, we create economic growth and lasting impact in every community we serve.
-            </p>
+      <section className="px-5 py-16 sm:px-8 lg:px-12">
+        <div className="mx-auto grid max-w-[1344px] gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+          <div>
+            <AnimateIn as="p" className="text-[10px] font-semibold uppercase tracking-[.28em] text-[#EC4D27]">Our Approach</AnimateIn>
+            <AnimateIn as="h2" delay={80} className="mt-3 max-w-[760px] text-3xl font-light leading-tight tracking-[-0.035em] text-[#777] sm:text-5xl">
+              People power our business.
+            </AnimateIn>
+            <AnimateIn delay={140} className="mt-8 max-w-[650px] space-y-5 text-sm leading-7 text-[#555]">
+              <p>
+                Long-term success is built on integrity — in our people, our operations, and our relationships with communities and suppliers. Every employee, vendor, and partner is held to clear standards.
+              </p>
+              <p>
+                Sustainability extends beyond our operations. Across our value chain, we create economic growth and lasting impact in every community we serve.
+              </p>
+            </AnimateIn>
           </div>
-          <div className="hidden overflow-hidden rounded-3xl lg:block">
+          <div className="relative overflow-hidden rounded-[2rem] bg-[#e9ecef]">
             <img
               src="/IMAGE/egbin-power.jpg"
               alt="Sahara sustainability operations"
-              className="h-[420px] w-full object-cover"
+              className="h-[360px] w-full object-cover lg:h-[440px]"
             />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#181818]/55 to-transparent p-6 text-white">
+              <p className="max-w-sm text-sm leading-6 text-white/85">Responsible energy, practical impact, and clear standards across every market.</p>
+            </div>
           </div>
         </div>
       </section>
